@@ -96,3 +96,5 @@ export async function collection({ strings, dragons, stage, part }) {
         <h2>${fill(strings.collection.title, { part })}</h2>
         <p>${strings.collection.body}</p>
       </div>
+    </div>`);
+}
