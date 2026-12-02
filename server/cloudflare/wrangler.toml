@@ -1,0 +1,11 @@
+name = "nback-api"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nback"
+database_id = "PASTE-ID-FROM-d1-create"
+
+[vars]
+ALLOWED_ORIGINS = "https://jamiecummins.github.io,https://zitameijer.github.io,http://localhost:8080"
