@@ -3,7 +3,7 @@ export default {
   ui: { continue: 'Continue', beginTraining: 'Start training', beginPractice: 'Start practice', fullscreen: 'Click here to go fullscreen', minutesLeft: '{n} minutes', finished: 'Done',
     unloadWarning: 'Your data will be lost if you leave this page. Are you sure you want to close it?', error: 'Something went wrong. Ask the researcher for help.' },
   login: {
-    title: 'Welcome to the SMART training!',
+    title: 'Welcome to the N-Back training!',
     intro: 'Log in with your username and PIN, or create a new account if this is your first time.',
     tabLogin: 'I already have an account',
     tabRegister: 'This is my first time',

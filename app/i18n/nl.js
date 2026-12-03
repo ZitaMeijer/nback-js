@@ -3,7 +3,7 @@ export default {
   ui: { continue: 'Doorgaan', beginTraining: 'Begin Training', beginPractice: 'Begin oefenen', fullscreen: 'Klik hier om over te gaan op fullscreen', minutesLeft: '{n} minuten', finished: 'Klaar',
     unloadWarning: 'Je data zal verloren gaan als je de pagina verlaat, ben je zeker dat je de pagina wil sluiten?', error: 'Er ging iets mis. Vraag de onderzoeker om hulp.' },
   login: {
-    title: 'Welkom bij de SMART training!',
+    title: 'Welkom bij de N-back training!',
     intro: 'Log in met je gebruikersnaam en pincode, of maak een nieuw account als dit je eerste keer is.',
     tabLogin: 'Ik heb al een account',
     tabRegister: 'Dit is mijn eerste keer',
@@ -32,7 +32,7 @@ export default {
     turn: 'Beurt', position: 'Positie',
     pos: ['linksboven', 'boven', 'rechtsboven', 'links', 'midden', 'rechts', 'linksonder', 'onder', 'rechtsonder'],
     pages: [
-      '<h2>N-Back</h2><b>Welkom, Drakenvanger!</b><br><br>Er zijn draken ontsnapt en ze verstoppen zich overal in het koninkrijk. Jouw missie is om ze te vangen!<br><br>Maar pas op: draken zijn magische wezens. Alleen echte Drakenvangers kunnen volgen waar ze eerder zijn geweest. Elke keer dat je juist ziet dat een draak terugkeert naar een eerdere plek, help je de draken veilig thuis te brengen.<br><br><b>Om een draak te vangen, moet je onthouden waar hij eerder was.</b>',
+      '<h2>N-Back</h2><b>Welkom, Drakenvanger!</b><br><br>Er zijn draken ontsnapt en ze zwerven nu door het hele koninkrijk. Kun jij helpen om ze terug te vinden?<br><br>Draken zijn magische wezens. Soms vliegen ze naar een nieuwe plek, maar soms keren ze terug naar een plek waar ze eerder zijn geweest. Alleen de beste Drakenvangers kunnen dat onthouden!<br><br>Jouw missie is om goed op te letten en te ontdekken wanneer een draak terugkomt op een plek die hij al bezocht heeft.<br><br><b>Onthoud dus goed waar elke draak geweest is. Zo kun je ze allemaal vangen!</b>',
       '<b>Zo speel je</b><br><br>Er verschijnt telkens één draak in één vakje van het raster. Naarmate het spel moeilijker wordt, moet je onthouden waar de draak <b>1 beurt geleden</b> was, later <b>2 beurten geleden</b>, en nog later nog verder terug.<br><br>Kijk goed en onthoud waar de draken eerder verschenen.<br><br><b>Welke toets moet je indrukken?</b><br>• Druk op <kbd>{keyMatch}</kbd> als de draak in <b>hetzelfde vakje</b> staat als N beurten geleden.<br>• Druk op <kbd>{keyNo}</kbd> als hij in een <b>ander vakje</b> staat.',
       '<b>Voorbeeld: 1-terug</b><br>Stond de draak vorige beurt linksboven en staat hij nu weer linksboven? Druk op <kbd>{keyMatch}</kbd>. Staat hij ergens anders? Druk op <kbd>{keyNo}</kbd>.{ex1}<b>Voorbeeld: 2-terug</b><br>Nu vergelijk je met de draak van 2 beurten geleden.{ex2}Omdat de draak in hetzelfde vakje staat als 2 beurten geleden, druk je op <kbd>{keyMatch}</kbd>.',
       '<b>Jouw missie</b><br>Vang zoveel mogelijk draken door te zien wanneer ze terugkeren naar een eerdere plek. Naarmate je een betere Drakenvanger wordt, wordt de uitdaging groter en moet je locaties van verder terug onthouden.<br><br><b>Onthoud!</b><br>• Let goed op waar de draak staat.<br>• Probeer snel én juist te zijn.<br>• Geen zorgen als je fouten maakt.<br>• Vang zoveel mogelijk draken!<br><br><b>Veel succes, Drakenvanger!</b>',
