@@ -44,7 +44,7 @@ export default {
   ],
   afterPractice: 'Well practised! Now the real training begins. From now on you will not see feedback after each answer, but you will see how you did after each part.',
   welcomeBack: 'Welcome back, Dragon Catcher! Today <b>{dragon}</b> is helping you.<br><br>Press <kbd>{keyMatch}</kbd> if the dragon is in the same square as N turns ago, and <kbd>{keyNo}</kbd> if it is somewhere else.',
-  beginFirst: 'When you click "Start training", the real training of about {minutes} minutes begins, with your dragon <b>{dragon}</b>. Please do not refresh the page. Good luck!',
+  beginFirst: 'First you will do two short practice rounds, with your dragon <b>{dragon}</b>. After that, the real training begins. Together this takes about {minutes} minutes. Please do not refresh the page.',
   beginSession: 'The training takes about {minutes} minutes and starts at level 1. Please do not refresh the page. Good luck!',
   block: {
     up: 'Great! You made {errors} mistake(s). On to level {next}!',

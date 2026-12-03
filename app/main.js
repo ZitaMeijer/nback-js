@@ -35,7 +35,7 @@ async function boot() {
   const p = { ...keyText(config.task), minutes: Math.round(config.session.durationSec / 60), dragon: dragon.name, ...examples(strings, dragon.image) };
   if (firstSession) for (let i = 0; i < strings.instr.pages.length; i++) await screens.professor({ html: fill(strings.instr.pages[i], p), image: i === 0 ? dragon.image : null, button: strings.ui.continue });
   else await screens.professor({ html: fill(strings.welcomeBack, p), image: dragon.image, button: strings.ui.continue });
-  await screens.professor({ html: fill(firstSession ? strings.beginFirst : strings.beginSession, p), button: strings.ui.beginTraining });
+  await screens.professor({ html: fill(firstSession ? strings.beginFirst : strings.beginSession, p), button: firstSession ? strings.ui.continue : strings.ui.beginTraining });
   const result = await runSession({ config, strings, lang, backend, user, dragon, firstSession });
   $('#header').hidden = true; $('#session-footer').hidden = true;
   await backend.logout();
@@ -90,7 +90,7 @@ async function runSession({ config, strings, lang, backend, user, dragon, firstS
       await screens.professor({ html: fill(strings.practice[pn - 1], keyText(T)), button: strings.ui.beginPractice });
       await runBlock({ n: pn, phase: 'practice', block: 0 });
     }
-    await screens.professor({ html: strings.afterPractice, button: strings.ui.continue });
+    await screens.professor({ html: strings.afterPractice, button: strings.ui.beginTraining });
   }
   let n = T.startN, maxN = n, block = 0, blocks = 0;
   while (Date.now() < deadline) { // a started stage is always finished

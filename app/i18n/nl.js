@@ -44,7 +44,7 @@ export default {
   ],
   afterPractice: 'Goed geoefend! Nu begint de echte training. Vanaf nu krijg je geen feedback meer per antwoord. Je krijgt wel na elk deel te zien hoe het ging.',
   welcomeBack: 'Welkom terug, Drakenvanger! Vandaag helpt <b>{dragon}</b> je.<br><br>Druk op <kbd>{keyMatch}</kbd> als de draak in hetzelfde vakje staat als N beurten geleden, en op <kbd>{keyNo}</kbd> als hij ergens anders staat.',
-  beginFirst: 'Zodra je op "Begin Training" klikt, start de echte training van ongeveer {minutes} minuten, met jouw draak <b>{dragon}</b>. Probeer de pagina niet te vernieuwen. Veel succes!',
+  beginFirst: 'Eerst ga je oefenen met twee korte oefenrondes, met jouw draak <b>{dragon}</b>. Daarna begint de echte training. Samen duurt het ongeveer {minutes} minuten. Probeer de pagina niet te vernieuwen.',
   beginSession: 'De training duurt ongeveer {minutes} minuten en begint op level 1. Probeer de pagina niet te vernieuwen. Veel succes!',
   block: {
     up: 'Super! Je maakte {errors} fout(en). Je gaat naar level {next}!',
