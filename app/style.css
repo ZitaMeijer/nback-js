@@ -290,7 +290,8 @@ body.debug #app { padding-top: 30px; }
 .dragon-stim { width: 88%; height: 88%; object-fit: contain; }
 .nb-keys { display: flex; gap: 1.5rem; }
 .answer.pressed { outline: 5px solid #F68712; }
-.nb-fb { min-height: 2.2rem; font-weight: 800; font-size: 1.5rem; } .nb-fb.ok { color: #1c8a3a; } .nb-fb.bad { color: #d9480f; }
+.nb-fb { min-height: 3.4rem; min-width: 11rem; display: flex; align-items: center; justify-content: center; padding: .2rem 1.6rem; border-radius: 999px; font-weight: 900; font-size: 2rem; line-height: 1; color: #fff; visibility: hidden; text-shadow: 0 1px 2px rgba(0,0,0,.35); box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+.nb-fb.ok { visibility: visible; background: #1c8a3a; } .nb-fb.bad { visibility: visible; background: #d9480f; }
 .mini { display: inline-grid; grid-template-columns: repeat(3, 28px); gap: 2px; background: #cfe3ee; padding: 2px; border-radius: 6px; vertical-align: middle; }
 .mini i { width: 28px; height: 28px; background: #fff; display: flex; align-items: center; justify-content: center; } .mini img { width: 24px; height: 24px; object-fit: contain; }
 .ex { border-collapse: collapse; margin: .6rem auto; } .ex td, .ex th { padding: 4px 14px; text-align: center; } .ex-pair { display: flex; gap: 1.5rem; justify-content: center; align-items: center; margin: .6rem 0; }
