@@ -1,6 +1,6 @@
 export default {
   code: 'nl', title: 'Draken Geheugentraining', match: 'ZELFDE', nomatch: 'ANDERS',
-  ui: { continue: 'Doorgaan', beginTraining: 'Begin Training', fullscreen: 'Klik hier om over te gaan op fullscreen', minutesLeft: '{n} minuten', finished: 'Klaar',
+  ui: { continue: 'Doorgaan', beginTraining: 'Begin Training', beginPractice: 'Begin oefenen', fullscreen: 'Klik hier om over te gaan op fullscreen', minutesLeft: '{n} minuten', finished: 'Klaar',
     unloadWarning: 'Je data zal verloren gaan als je de pagina verlaat, ben je zeker dat je de pagina wil sluiten?', error: 'Er ging iets mis. Vraag de onderzoeker om hulp.' },
   login: {
     title: 'Welkom bij de SMART training!',
@@ -27,12 +27,25 @@ export default {
     },
   },
   header: { level: 'Level {n}: vergelijk met {n} terug' },
-  intro: [
-    'Hallo! Welkom bij de Draken Geheugentraining!<br><br>Samen met je draak ga je je geheugen trainen. Een draak kruipt telkens in een vakje van het raster. Onthoud goed waar hij zit!',
-    'Fouten maken is normaal en hoort bij het leren. Het is een training en <b>geen</b> toets. Blijf proberen!',
+  feedback: { correct: '✓ Juist!', incorrect: '✕ Oeps!' },
+  instr: {
+    turn: 'Beurt', position: 'Positie',
+    pos: ['linksboven', 'boven', 'rechtsboven', 'links', 'midden', 'rechts', 'linksonder', 'onder', 'rechtsonder'],
+    pages: [
+      '<h2>N-Back</h2><b>Welkom, Drakenvanger!</b><br><br>Er zijn draken ontsnapt en ze verstoppen zich overal in het koninkrijk. Jouw missie is om ze te vangen!<br><br>Maar pas op: draken zijn magische wezens. Alleen echte Drakenvangers kunnen volgen waar ze eerder zijn geweest. Elke keer dat je juist ziet dat een draak terugkeert naar een eerdere plek, help je de draken veilig thuis te brengen.<br><br><b>Om een draak te vangen, moet je onthouden waar hij eerder was.</b>',
+      '<b>Zo speel je</b><br><br>Er verschijnt telkens één draak in één vakje van het raster. Naarmate het spel moeilijker wordt, moet je onthouden waar de draak <b>1 beurt geleden</b> was, later <b>2 beurten geleden</b>, en nog later nog verder terug.<br><br>Kijk goed en onthoud waar de draken eerder verschenen.<br><br><b>Welke toets moet je indrukken?</b><br>• Druk op <kbd>{keyMatch}</kbd> als de draak in <b>hetzelfde vakje</b> staat als N beurten geleden.<br>• Druk op <kbd>{keyNo}</kbd> als hij in een <b>ander vakje</b> staat.',
+      '<b>Voorbeeld: 1-terug</b><br>Stond de draak vorige beurt linksboven en staat hij nu weer linksboven? Druk op <kbd>{keyMatch}</kbd>. Staat hij ergens anders? Druk op <kbd>{keyNo}</kbd>.{ex1}<b>Voorbeeld: 2-terug</b><br>Nu vergelijk je met de draak van 2 beurten geleden.{ex2}Omdat de draak in hetzelfde vakje staat als 2 beurten geleden, druk je op <kbd>{keyMatch}</kbd>.',
+      '<b>Jouw missie</b><br>Vang zoveel mogelijk draken door te zien wanneer ze terugkeren naar een eerdere plek. Naarmate je een betere Drakenvanger wordt, wordt de uitdaging groter en moet je locaties van verder terug onthouden.<br><br><b>Onthoud!</b><br>• Let goed op waar de draak staat.<br>• Probeer snel én juist te zijn.<br>• Geen zorgen als je fouten maakt.<br>• Vang zoveel mogelijk draken!<br><br><b>Veel succes, Drakenvanger!</b>',
+    ],
+  },
+  practice: [
+    '<b>Oefenronde 1: 1-terug</b><br><br>Je vergelijkt met de draak van de <b>vorige</b> beurt. Zelfde vakje? Druk op <kbd>{keyMatch}</kbd>. Ander vakje? Druk op <kbd>{keyNo}</kbd>.<br>Tijdens het oefenen zie je meteen of je antwoord juist was.',
+    '<b>Oefenronde 2: 2-terug</b><br><br>Goed gedaan! Nu vergelijk je met de draak van <b>2 beurten geleden</b>. Zelfde vakje? Druk op <kbd>{keyMatch}</kbd>. Ander vakje? Druk op <kbd>{keyNo}</kbd>.',
   ],
-  welcomeBack: 'Welkom terug bij de Draken Geheugentraining! Je draak heeft op je gewacht.',
-  instructions: 'Zo werkt het:<br><br>Een draak verschijnt in een vakje. Zit de draak in <b>hetzelfde vakje</b> als de draak van <b>N keer geleden</b>? Druk dan op <kbd>{keyMatch}</kbd> (ZELFDE). Zit hij ergens anders? Druk dan op <kbd>{keyNo}</kbd> (ANDERS).<br><br>Level 1: vergelijk met de vorige draak. Level 2: met twee draken geleden. Enzovoort. Je ziet bovenaan welk level het is.<br><br>De training duurt ongeveer {minutes} minuten. Probeer de pagina niet te vernieuwen. Veel succes!',
+  afterPractice: 'Goed geoefend! Nu begint de echte training. Vanaf nu krijg je geen feedback meer per antwoord. Je krijgt wel na elk deel te zien hoe het ging.',
+  welcomeBack: 'Welkom terug, Drakenvanger! Vandaag helpt <b>{dragon}</b> je.<br><br>Druk op <kbd>{keyMatch}</kbd> als de draak in hetzelfde vakje staat als N beurten geleden, en op <kbd>{keyNo}</kbd> als hij ergens anders staat.',
+  beginFirst: 'Zodra je op "Begin Training" klikt, start de echte training van ongeveer {minutes} minuten, met jouw draak <b>{dragon}</b>. Probeer de pagina niet te vernieuwen. Veel succes!',
+  beginSession: 'De training duurt ongeveer {minutes} minuten en begint op level 1. Probeer de pagina niet te vernieuwen. Veel succes!',
   block: {
     up: 'Super! Je maakte {errors} fout(en). Je gaat naar level {next}!',
     stay: 'Je maakte {errors} fouten. Je herhaalt level {n}.',

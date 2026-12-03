@@ -9,6 +9,7 @@ export default {
     scorable: 20, targetShare: 0.3,          // 20 + N trials per stage, 30% targets (6 of 20)
     startN: 1, maxN: 12, upBelow: 3, downAbove: 5, // < 3 errors up, > 5 errors down, 3-5 repeat
     keys: { match: 'f', nomatch: 'j' },
+    practiceFeedback: true,                  // first session: 1-back and 2-back practice stage, with right/wrong feedback
   },
   data: { batchSize: 5, flushIntervalMs: 15000 },
   debug: { session: { durationSec: 300 } },

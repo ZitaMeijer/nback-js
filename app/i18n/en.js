@@ -1,6 +1,6 @@
 export default {
   code: 'en', title: 'Dragon Memory Training', match: 'SAME', nomatch: 'DIFFERENT',
-  ui: { continue: 'Continue', beginTraining: 'Start training', fullscreen: 'Click here to go fullscreen', minutesLeft: '{n} minutes', finished: 'Done',
+  ui: { continue: 'Continue', beginTraining: 'Start training', beginPractice: 'Start practice', fullscreen: 'Click here to go fullscreen', minutesLeft: '{n} minutes', finished: 'Done',
     unloadWarning: 'Your data will be lost if you leave this page. Are you sure you want to close it?', error: 'Something went wrong. Ask the researcher for help.' },
   login: {
     title: 'Welcome to the SMART training!',
@@ -27,12 +27,25 @@ export default {
     },
   },
   header: { level: 'Level {n}: compare with {n} back' },
-  intro: [
-    'Hello! Welcome to the Dragon Memory Training!<br><br>Together with your dragon you will train your memory. A dragon appears in one square of the grid each time. Remember where it is!',
-    'Making mistakes is normal and part of learning. This is training, <b>not</b> a test. Keep trying!',
+  feedback: { correct: '✓ Correct!', incorrect: '✕ Oops!' },
+  instr: {
+    turn: 'Turn', position: 'Position',
+    pos: ['top-left', 'top', 'top-right', 'left', 'centre', 'right', 'bottom-left', 'bottom', 'bottom-right'],
+    pages: [
+      '<h2>N-Back</h2><b>Welcome, Dragon Catcher!</b><br><br>Dragons have escaped and are hiding all over the kingdom. Your mission is to catch them!<br><br>But be careful: dragons are magical creatures. Only skilled Dragon Catchers can track where they have been. Every time you correctly spot a dragon returning to a previous location, you help bring the dragons safely home.<br><br><b>To catch a dragon, you must remember where they have been before.</b>',
+      '<b>How to play</b><br><br>A dragon will appear in one square of the grid at a time. As the game becomes more challenging, you will need to remember where the dragon was <b>1 turn ago</b>, then <b>2 turns ago</b>, and later even more turns ago.<br><br>Watch carefully and remember where the dragons appeared before.<br><br><b>Which key should you press?</b><br>• Press <kbd>{keyMatch}</kbd> if the dragon appears in the <b>same square</b> as N turns ago.<br>• Press <kbd>{keyNo}</kbd> if it appears in a <b>different square</b>.',
+      '<b>Example: 1-Back</b><br>If the dragon appeared in the top-left square on the previous turn and appears in the top-left square again now, press <kbd>{keyMatch}</kbd>. If it appears in a different square, press <kbd>{keyNo}</kbd>.{ex1}<b>Example: 2-Back</b><br>Now you compare with the dragon from 2 turns ago.{ex2}Because the dragon is in the same square as it was 2 turns ago, press <kbd>{keyMatch}</kbd>.',
+      '<b>Your mission</b><br>Catch as many dragons as you can by spotting when they return to a previous location. As you become a better Dragon Catcher, the challenge will become harder and you will need to remember locations from further back in time.<br><br><b>Remember!</b><br>• Pay close attention to the dragon\'s location.<br>• Try to be both fast and accurate.<br>• Don\'t worry if you make mistakes.<br>• Catch as many dragons as possible!<br><br><b>Good luck, Dragon Catcher!</b>',
+    ],
+  },
+  practice: [
+    '<b>Practice round 1: 1-back</b><br><br>You compare with the dragon from the <b>previous</b> turn. Same square? Press <kbd>{keyMatch}</kbd>. Different square? Press <kbd>{keyNo}</kbd>.<br>During practice you see straight away whether your answer was right.',
+    '<b>Practice round 2: 2-back</b><br><br>Well done! Now you compare with the dragon from <b>2 turns ago</b>. Same square? Press <kbd>{keyMatch}</kbd>. Different square? Press <kbd>{keyNo}</kbd>.',
   ],
-  welcomeBack: 'Welcome back to the Dragon Memory Training! Your dragon has been waiting for you.',
-  instructions: 'How it works:<br><br>A dragon appears in a square. Is it in the <b>same square</b> as the dragon <b>N turns ago</b>? Press <kbd>{keyMatch}</kbd> (SAME). Is it somewhere else? Press <kbd>{keyNo}</kbd> (DIFFERENT).<br><br>Level 1: compare with the previous dragon. Level 2: with two dragons ago. And so on. The level is shown at the top.<br><br>The training takes about {minutes} minutes. Please do not refresh the page. Good luck!',
+  afterPractice: 'Well practised! Now the real training begins. From now on you will not see feedback after each answer, but you will see how you did after each part.',
+  welcomeBack: 'Welcome back, Dragon Catcher! Today <b>{dragon}</b> is helping you.<br><br>Press <kbd>{keyMatch}</kbd> if the dragon is in the same square as N turns ago, and <kbd>{keyNo}</kbd> if it is somewhere else.',
+  beginFirst: 'When you click "Start training", the real training of about {minutes} minutes begins, with your dragon <b>{dragon}</b>. Please do not refresh the page. Good luck!',
+  beginSession: 'The training takes about {minutes} minutes and starts at level 1. Please do not refresh the page. Good luck!',
   block: {
     up: 'Great! You made {errors} mistake(s). On to level {next}!',
     stay: 'You made {errors} mistakes. You repeat level {n}.',
