@@ -1,7 +1,7 @@
 /** Task parameters follow the preregistration; URL: ?lang=en ?debug ?backend=local ?api=https://... ?study=CODE */
 export default {
   language: 'nl', languages: ['nl', 'en'],
-  backend: { type: 'rest', url: '', studyCode: '' }, // url = your nback-api worker; empty falls back to local storage
+  backend: { type: 'rest', url: ' https://nback-api.zita-meijer.workers.dev', studyCode: '' }, // url = your nback-api worker; empty falls back to local storage
   session: { durationSec: 1859 },                     // as SMART; a started stage is always finished
   task: {
     cols: 3, rows: 3, excludeCentre: false,  // 3 x 3 grid; true = 8 positions (centre never used)
