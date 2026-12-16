@@ -70,7 +70,7 @@ async function runSession({ config, strings, lang, backend, user, dragon, firstS
       const isMatch = back ? (s.cell.id === back.id ? 1 : 0) : null;
       const expected = s.scorable ? (isMatch ? 'match' : 'nomatch') : null;
       const shownAt = new Date().toISOString();
-      const r = await gridTrial({ cells, cell: s.cell, dragon: dragon.image, stimulusMs: T.stimulusMs, itiMs: T.itiMs, keys: T.keys, strings, autoAnswer: DEBUG ? expected : null, feedback: phase === 'practice' && T.practiceFeedback && expected ? { expected } : null });
+      const r = await gridTrial({ cells, cell: s.cell, dragon: dragon.image, stimulusMs: T.stimulusMs, itiMs: T.itiMs, keys: T.keys, strings, counter: fill(strings.trialCounter, { i: i + 1, total: sequence.length }), autoAnswer: DEBUG ? expected : null, feedback: phase === 'practice' && T.practiceFeedback && expected ? { expected } : null });
       const correct = s.scorable ? (r.response === expected ? 1 : 0) : null; // no response counts as incorrect
       if (s.scorable && !correct) errors++;
       const last = i === sequence.length - 1 && phase === 'main';

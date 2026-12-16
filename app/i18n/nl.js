@@ -27,6 +27,7 @@ export default {
     },
   },
   header: { level: 'Level {n}: vergelijk met {n} terug' },
+  trialCounter: 'Beurt {i} van {total}',
   feedback: { correct: '✓ Juist!', incorrect: '✕ Oeps!' },
   instr: {
     turn: 'Beurt', position: 'Positie',

@@ -27,6 +27,7 @@ export default {
     },
   },
   header: { level: 'Level {n}: compare with {n} back' },
+  trialCounter: 'Trial {i} of {total}',
   feedback: { correct: '✓ Correct!', incorrect: '✕ Oops!' },
   instr: {
     turn: 'Turn', position: 'Position',
