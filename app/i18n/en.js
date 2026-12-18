@@ -28,6 +28,9 @@ export default {
   },
   header: { level: 'Level {n}: compare with {n} back' },
   trialCounter: 'Trial {i} of {total}',
+  newDragon: 'New dragon discovered! <b>{dragon}</b> joins you and is now in your collection.',
+  allFound: 'Wow! You have discovered every dragon. You are a true Dragon Master!',
+  collection: { title: 'Your dragon collection: {n} of {total} dragons discovered' },
   feedback: { correct: '✓ Correct!', incorrect: '✕ Oops!' },
   instr: {
     turn: 'Turn', position: 'Position',
@@ -43,10 +46,10 @@ export default {
     '<b>Practice round 1: 1-back</b><br><br>You compare with the dragon from the <b>previous</b> turn. Same square? Press <kbd>{keyMatch}</kbd>. Different square? Press <kbd>{keyNo}</kbd>.<br>During practice you see straight away whether your answer was right.',
     '<b>Practice round 2: 2-back</b><br><br>Well done! Now you compare with the dragon from <b>2 turns ago</b>. Same square? Press <kbd>{keyMatch}</kbd>. Different square? Press <kbd>{keyNo}</kbd>.',
   ],
-  afterPractice: 'Well practised! Now the real training begins. From now on you will not see feedback after each answer, but you will see how you did after each part.',
+  afterPractice: 'Well practised! Now the real training begins. From now on you will not see feedback after each answer, but you will see how you did after each part. Reach a higher level and you discover a new dragon!',
   welcomeBack: 'Welcome back, Dragon Catcher! Today <b>{dragon}</b> is helping you.<br><br>Press <kbd>{keyMatch}</kbd> if the dragon is in the same square as N turns ago, and <kbd>{keyNo}</kbd> if it is somewhere else.',
   beginFirst: 'First you will do two short practice rounds, with your dragon <b>{dragon}</b>. After that, the real training begins. Together this takes about {minutes} minutes. Please do not refresh the page.',
-  beginSession: 'The training takes about {minutes} minutes and starts at level 1. Please do not refresh the page. Good luck!',
+  beginSession: 'The training takes about {minutes} minutes and starts at level 1. Reach a higher level and you discover a new dragon! Please do not refresh the page. Good luck!',
   block: {
     up: 'Great! You made {errors} mistake(s). On to level {next}!',
     stay: 'You made {errors} mistakes. You repeat level {n}.',

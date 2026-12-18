@@ -301,3 +301,8 @@ body.debug #app { padding-top: 30px; }
 .nb-grid.fb-ok { box-shadow: 0 0 0 10px #1c8a3a; } .nb-grid.fb-bad { box-shadow: 0 0 0 10px #d9480f; }
 .nb-fb { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); visibility: hidden; pointer-events: none; padding: .5rem 2rem; border-radius: 999px; font-weight: 900; font-size: clamp(2rem, 7vh, 4rem); line-height: 1.1; color: #fff; white-space: nowrap; text-shadow: 0 2px 3px rgba(0,0,0,.35); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
 .nb-fb.ok { visibility: visible; background: #1c8a3a; } .nb-fb.bad { visibility: visible; background: #d9480f; }
+
+/* dragon collection */
+.coll-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .5rem; max-height: 46vh; overflow-y: auto; margin: .8rem 0; }
+.coll-item { text-align: center; } .coll-item img { width: 100%; aspect-ratio: 1; object-fit: contain; } .coll-item small { display: block; font-weight: 700; font-size: .8rem; }
+.coll-item.locked img { filter: brightness(0); opacity: .22; }

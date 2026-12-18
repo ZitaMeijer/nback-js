@@ -5,15 +5,16 @@ import { createBackend } from './data/index.js';
 import { createTrialQueue } from './data/queue.js';
 import { uuid } from './data/storage.js';
 import { DRAGONS, BACKGROUNDS } from './dragons.js';
-import { examples } from './ui/diagrams.js';
+import { examples, collectionGrid } from './ui/diagrams.js';
 import { preloadAudio, play } from './ui/audio.js';
-import { $, render, fill } from './ui/dom.js';
+import { $, render, fill, escapeHtml } from './ui/dom.js';
 import * as screens from './ui/screens.js';
 import { gridTrial } from './ui/grid.js';
 
 const params = new URLSearchParams(location.search);
 const DEBUG = params.has('debug');
 const bgFor = (n) => BACKGROUNDS[Math.min(n, BACKGROUNDS.length) - 1];
+const showCollection = (strings, earned) => screens.professor({ html: fill(strings.collection.title, { n: earned, total: DRAGONS.length }), extra: collectionGrid(DRAGONS, earned), button: strings.ui.continue });
 const keyText = (T) => ({ keyMatch: T.keys.match.toUpperCase(), keyNo: T.keys.nomatch.toUpperCase() });
 
 async function boot() {
@@ -31,18 +32,21 @@ async function boot() {
   await backend.init();
   let user = await backend.restore();
   if (!user) user = await screens.loginScreen({ strings, backend, language: lang, studyCodeRequired: backend.requiresStudyCode });
-  const done = Number(user.sessionsCompleted) || 0, dragon = DRAGONS[done % DRAGONS.length], firstSession = done === 0;
+  const done = Number(user.sessionsCompleted) || 0, firstSession = done === 0;
+  const earned0 = Math.min(DRAGONS.length, Math.max(1, Number(user.extra?.dragons) || 1)), dragon = DRAGONS[earned0 - 1]; // dragons are earned by moving up and kept across sessions
   const p = { ...keyText(config.task), minutes: Math.round(config.session.durationSec / 60), dragon: dragon.name, ...examples(strings, dragon.image) };
   if (firstSession) for (let i = 0; i < strings.instr.pages.length; i++) await screens.professor({ html: fill(strings.instr.pages[i], p), image: i === 0 ? dragon.image : null, button: strings.ui.continue });
   else await screens.professor({ html: fill(strings.welcomeBack, p), image: dragon.image, button: strings.ui.continue });
+  if (!firstSession) await showCollection(strings, earned0);
   await screens.professor({ html: fill(firstSession ? strings.beginFirst : strings.beginSession, p), button: firstSession ? strings.ui.continue : strings.ui.beginTraining });
-  const result = await runSession({ config, strings, lang, backend, user, dragon, firstSession });
+  const result = await runSession({ config, strings, lang, backend, user, dragon, earned: earned0, firstSession });
   $('#header').hidden = true; $('#session-footer').hidden = true;
   await backend.logout();
-  await screens.professor({ html: fill(strings.ending, p), image: dragon.image });
+  await showCollection(strings, result.earned);
+  await screens.professor({ html: fill(strings.ending, p), image: DRAGONS[result.earned - 1].image });
 }
 
-async function runSession({ config, strings, lang, backend, user, dragon, firstSession }) {
+async function runSession({ config, strings, lang, backend, user, dragon, earned, firstSession }) {
   const T = config.task, cells = cellsOf(T), sessionId = uuid();
   backend.startSession({ id: sessionId, stage: T.startN, language: lang, startedAt: new Date().toISOString(), userAgent: navigator.userAgent, screen: `${screen.width}x${screen.height}`, viewport: `${innerWidth}x${innerHeight}`, debug: DEBUG }).catch((e) => console.warn(e));
   const queue = createTrialQueue(backend, { username: user.username, batchSize: config.data.batchSize, flushIntervalMs: config.data.flushIntervalMs });
@@ -97,11 +101,14 @@ async function runSession({ config, strings, lang, backend, user, dragon, firstS
     block++;
     const errors = await runBlock({ n, phase: 'main', block });
     const event = decide(errors, T), next = nextN(n, event, T);
+    const higher = event === 'up' && next > maxN; // a level not yet reached in this session
     blocks++; maxN = Math.max(maxN, next);
-    const prog = { stage: maxN, extra: { lastN: next } };
+    let found = null; // reaching a higher N-back level unlocks the next dragon, which becomes the stimulus
+    if (higher && earned < DRAGONS.length) { earned++; dragon = DRAGONS[earned - 1]; found = dragon; }
+    const prog = { stage: maxN, extra: { lastN: next, dragons: earned } };
     backend.saveProgress(prog).then(() => { if (pendingProgress === prog) pendingProgress = null; }).catch(() => { pendingProgress = prog; });
     play(event === 'up' ? 'fanfare' : event === 'down' ? 'fail' : 'pop');
-    await screens.professor({ html: fill(strings.block[event], { errors, n, next }), image: dragon.image, button: strings.ui.continue });
+    await screens.professor({ html: fill(strings.block[event], { errors, n, next }) + (found ? '<br><br>' + fill(strings.newDragon, { dragon: found.name }) + '<br><br><i>' + escapeHtml(found.fact[lang] || found.fact.en) + '</i>' + (earned === DRAGONS.length ? '<br><br>' + strings.allFound : '') : ''), image: dragon.image, button: strings.ui.continue });
     n = next;
   }
   clearInterval(clock);
@@ -110,7 +117,7 @@ async function runSession({ config, strings, lang, backend, user, dragon, firstS
   if (pendingProgress) { try { await backend.saveProgress(pendingProgress); } catch (e) { console.warn(e); } }
   queue.stop();
   try { await backend.endSession(sessionId, { endedAt: new Date().toISOString(), stageEnd: n, levelsPassed: blocks, trialsCompleted: seq, endReason: 'time' }); } catch (e) { console.warn(e); }
-  return { maxN };
+  return { maxN, earned };
 }
 
 boot().catch((e) => { console.error(e); render(`<div class="centered"><p class="form-error">${e.message || e}</p></div>`); });

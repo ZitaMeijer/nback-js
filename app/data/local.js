@@ -16,7 +16,7 @@ export function createLocalBackend({ firstStage }) {
   let current = null;
   const users = () => storage.get(USERS, {});
   const saveUsers = (u) => storage.set(USERS, u);
-  const publicUser = (u) => ({ id: u.id, username: u.username, language: u.language, study: u.study || null, stage: u.stage, sessionsCompleted: u.sessionsCompleted, createdAt: u.createdAt, isNew: false });
+  const publicUser = (u) => ({ id: u.id, username: u.username, language: u.language, study: u.study || null, stage: u.stage, extra: u.extra || null, sessionsCompleted: u.sessionsCompleted, createdAt: u.createdAt, isNew: false });
 
   return {
     type: 'local',

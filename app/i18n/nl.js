@@ -28,6 +28,9 @@ export default {
   },
   header: { level: 'Level {n}: vergelijk met {n} terug' },
   trialCounter: 'Beurt {i} van {total}',
+  newDragon: 'Nieuwe draak ontdekt! <b>{dragon}</b> komt je helpen en zit nu in je collectie.',
+  allFound: 'Wauw! Je hebt alle draken ontdekt. Je bent een echte Drakenmeester!',
+  collection: { title: 'Jouw drakencollectie: {n} van {total} draken ontdekt' },
   feedback: { correct: '✓ Juist!', incorrect: '✕ Oeps!' },
   instr: {
     turn: 'Beurt', position: 'Positie',
@@ -43,10 +46,10 @@ export default {
     '<b>Oefenronde 1: 1-terug</b><br><br>Je vergelijkt met de draak van de <b>vorige</b> beurt. Zelfde vakje? Druk op <kbd>{keyMatch}</kbd>. Ander vakje? Druk op <kbd>{keyNo}</kbd>.<br>Tijdens het oefenen zie je meteen of je antwoord juist was.',
     '<b>Oefenronde 2: 2-terug</b><br><br>Goed gedaan! Nu vergelijk je met de draak van <b>2 beurten geleden</b>. Zelfde vakje? Druk op <kbd>{keyMatch}</kbd>. Ander vakje? Druk op <kbd>{keyNo}</kbd>.',
   ],
-  afterPractice: 'Goed geoefend! Nu begint de echte training. Vanaf nu krijg je geen feedback meer per antwoord. Je krijgt wel na elk deel te zien hoe het ging.',
+  afterPractice: 'Goed geoefend! Nu begint de echte training. Vanaf nu krijg je geen feedback meer per antwoord. Je krijgt wel na elk deel te zien hoe het ging. Bereik je een hoger level, dan ontdek je een nieuwe draak!',
   welcomeBack: 'Welkom terug, Drakenvanger! Vandaag helpt <b>{dragon}</b> je.<br><br>Druk op <kbd>{keyMatch}</kbd> als de draak in hetzelfde vakje staat als N beurten geleden, en op <kbd>{keyNo}</kbd> als hij ergens anders staat.',
   beginFirst: 'Eerst ga je oefenen met twee korte oefenrondes, met jouw draak <b>{dragon}</b>. Daarna begint de echte training. Samen duurt het ongeveer {minutes} minuten. Probeer de pagina niet te vernieuwen.',
-  beginSession: 'De training duurt ongeveer {minutes} minuten en begint op level 1. Probeer de pagina niet te vernieuwen. Veel succes!',
+  beginSession: 'De training duurt ongeveer {minutes} minuten en begint op level 1. Bereik je een hoger level, dan ontdek je een nieuwe draak! Probeer de pagina niet te vernieuwen. Veel succes!',
   block: {
     up: 'Super! Je maakte {errors} fout(en). Je gaat naar level {next}!',
     stay: 'Je maakte {errors} fouten. Je herhaalt level {n}.',
